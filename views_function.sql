@@ -66,16 +66,20 @@ where e.salary>(select avg(salary)
  where department_id=e.department_id);
  
  -- approach 2:-using single CTE
- with dept_avg as
- (
-  select department_id,
-  avg(salary) as avg_salary
-  from employees
-  where department_id is not null
-  group by department_id
+ WITH DEPT_AVG AS
+( 
+SELECT DEPARTMENT_ID, AVG(SALARY) AS AVG_SALARY
+FROM EMPLOYEES
+WHERE DEPARTMENT_ID IS NOT NULL
+GROUP BY DEPARTMENT_ID
 )
+SELECT E.EMPLOYEE_ID, E.FIRST_NAME, E.SALARY,E.DEPARTMENT_ID, AVG_SALARY
+FROM EMPLOYEES AS E
+JOIN DEPT_AVG AS D
+ON E.DEPARTMENT_ID=D.DEPARTMENT_ID
+WHERE E.SALARY>D.AVG_SALARY;
 
-select 
+ 
 /*
 business problem 
 the managrment want to identify dept  where:
@@ -91,7 +95,7 @@ with dept_summary as
 select department_id,
 count(*)as  employee_count,
 sum(salary)as tot_payroll,
-avg(salary)as avg_salary,
+avg(salary)as avg_salary
 from employees
 where department_id is not null
 group by department_id

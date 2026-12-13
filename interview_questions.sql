@@ -224,9 +224,11 @@ Within each assigned department, order employees by salary descending and employ
 Display each employee’s cumulative salary and cumulative percentage of department payroll.*/
 
 select employee_id,department_id,salary,
-sum(salary) over(partition by department_id order by salary desc,employee_id asc)as cum_salary,
+sum(salary) over(partition by department_id order by salary desc,employee_id asc
+rows between unbounded preceding and unbounded following)as cum_salary,
 round(
-cume_dist() over(partition by department_id order by salary)*100,2) as cum_percentage
+cume_dist() 
+over(partition by department_id order by salary desc)*100,2) as cum_percentage
 from employees
 where department_id is not null
 order by department_id asc,employee_id asc;
